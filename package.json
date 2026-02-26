@@ -1,0 +1,13 @@
+{
+  "name": "a1-test-app",
+  "version": "0.1.0",
+  "description": "A small Express app for testing A1 Engineer agent teams",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test src/**/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
