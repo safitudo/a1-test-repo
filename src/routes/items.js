@@ -22,9 +22,13 @@ router.get('/:id', (req, res) => {
   res.json(item)
 })
 
-// POST /api/items — BUG: no validation at all
+// POST /api/items
 router.post('/', (req, res) => {
-  const item = { id: nextId++, ...req.body }
+  const { name } = req.body
+  if (!name || typeof name !== 'string' || name.trim() === '') {
+    return res.status(400).json({ error: 'name must be a non-empty string' })
+  }
+  const item = { id: nextId++, ...req.body, name: name.trim() }
   items.push(item)
   res.status(201).json(item)
 })
